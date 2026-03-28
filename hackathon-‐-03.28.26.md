@@ -1,14 +1,23 @@
 # topia design hackathon - march 28-29
 
-## setup
-claude code can help you with this btw. but if you do wanna use terminal to get this on ur computer, then here's how:
+## two ways to work
+
+**option 1: new repo.** if you're building something standalone (landing page prototype, new component, experimenting with layouts/effects) → start a brand new project. this is the safest option because there's 0 risk of messing with the database. we can move your work into the main repo later.
+
+**option 2: topia repo on your branch.** if you're editing existing pages or need to see changes in context with the real app. BE CAREFUL. read the database section below before you start and DO NOT let claude touch the database, schema, migrations, or API routes.
+
+---
+
+## setup (if using the topia repo)
+
+claude code can help you with this btw. but if you do wanna use terminal to get this on ur computer, here's how:
 
 jah, your branch is updated with main. pull before you start:
 ```bash
 git checkout jah && git pull origin jah
 ```
 
-tash, you too:
+tash - i set up a branch for you too and it's up-to-date:
 ```bash
 git checkout tash && git pull origin tash
 ```
@@ -26,7 +35,7 @@ git add . && git commit -m "design: [what you did]" && git push origin [your-bra
 
 platform shows user-generated content so whatever you design has to work as a cohesive system. a world with 1 image and a world with 20 images should both look good. (i.e. a profile with a short bio and a profile with a long one should feel the same)
 
-if you change a button, card layout, or spacing pattern on one page, make sure it's consistent everywhere. global styles are in `app/globals.css`, use those when you can. since you are vibecoding, just make sure that you are prompting for consistent global styles, OR specify if a styling change is exclusive to just one component
+if you change a button, card layout, or spacing pattern on one page, make sure it's consistent everywhere. global styles are in `app/globals.css`, use those when you can. since you are vibecoding, just make sure ur prompting for consistent global styles, OR specify if a styling change is exclusive to just one component
 
 ---
 
@@ -66,7 +75,7 @@ files: `app/components/HomepageSections.tsx` + `app/page.tsx` (again claude code
 - [ ] typography, spacing, color, backgrounds, transitions
 - [ ] mobile
 
-### first-time user flow (think helpers!)
+### first-time user flow (think helpers!!!)
 
 - [ ] homepage to signup, what happens after they sign up
 - [ ] discovery, how they find worlds, events, people
@@ -87,11 +96,82 @@ prototype any of this or write up the ideal flow.
 - [ ] nav and mobile menu
 - [ ] anything else you think is missing, onboarding, discover page, notifications, etc.
 
-### colors for reference 
+---
+
+## ⚠️ IMPORTANT: DO NOT touch the database (if going the branch route)
+
+every time you prompt claude, include this:
+
+> "do not modify the database schema, migrations, drizzle config, or any files in lib/db/ or drizzle/. use dummy data or hardcoded content for anything new."
+
+seriously, every prompt. claude will try to create tables, add columns, write migrations, etc. if it thinks a feature needs it. DO NOT let it do that. use dummy data instead.
+
+### when you'd need dummy data
+
+p much any time ur designing something that normally pulls from the database. here are some examples:
+
+**redesigning world cards or the worlds page:**
+```tsx
+const dummyWorlds = [
+  { title: "solar collective", slug: "solar-collective", description: "a music production collective", imageUrl: "/placeholder.jpg", memberCount: 12 },
+  { title: "frequency lab", slug: "frequency-lab", description: "experimental sound design", imageUrl: "/placeholder.jpg", memberCount: 8 },
+  { title: "dream archive", slug: "dream-archive", description: "film and moving image", imageUrl: "/placeholder.jpg", memberCount: 23 },
+]
+```
+
+**building an onboarding flow or welcome screen:**
+```tsx
+const dummyUser = {
+  name: "maya",
+  username: "mayaworld",
+  avatarUrl: "/placeholder-avatar.jpg",
+}
+```
+
+**redesigning event cards:**
+```tsx
+const dummyEvents = [
+  { eventName: "frequency night", city: "brooklyn", date: "april 12, 2026", imageUrl: "/placeholder.jpg", rsvpCount: 45 },
+  { eventName: "open studio", city: "los angeles", date: "april 20, 2026", imageUrl: "/placeholder.jpg", rsvpCount: 12 },
+]
+```
+
+**working on profile pages:**
+```tsx
+const dummyProfile = {
+  name: "kai",
+  username: "kaibuilds",
+  bio: "multidisciplinary artist and creative technologist based in london",
+  avatarUrl: "/placeholder-avatar.jpg",
+  roles: ["musician", "designer", "filmmaker"],
+  tools: ["ableton", "figma", "blender"],
+  followers: 134,
+  following: 89,
+}
+```
+
+**building a discover/explore page:**
+```tsx
+const dummyFeatured = {
+  worlds: dummyWorlds,
+  events: dummyEvents,
+  creators: [
+    { name: "sol", username: "solaris", avatarUrl: "/placeholder-avatar.jpg" },
+    { name: "nia", username: "niacreates", avatarUrl: "/placeholder-avatar.jpg" },
+  ],
+}
+```
+
+if you're just changing styles or effects etc. on existing pages you prob won't need dummy data. this is only for when building something new or rearranging content display.
+
+---
+
+## colors for reference
 (these might have changed in jah's branding guide - this is just what i've had)
+
 `#FF5C34` red-orange · `#e4fe52` yellow-green · `#4F46FF` electric blue · `#FF5BD7` hot pink · `#00FF88` neon green · `#1a1a1a` near black · `#f5f0e8` warm beige
 
-### fonts
+## fonts
 **basement grotesque** (`font-display`) for headers · **gt zirkon / space mono** (`font-mono`) for everything else
 
 ---
@@ -113,4 +193,4 @@ this is just for my reference when we review.
 ## new pages or big feature adds
 * please document
 * try to avoid using the database, prompt for either dummy data or static content to test
-* tldr: specifically ask claude NOT to make any database or schema changes. use dummy data or static content for placeholders.
+* tldr: if using branch in topia repo - specifically ask claude NOT to make any database or schema changes. use dummy data or static content for placeholders.
